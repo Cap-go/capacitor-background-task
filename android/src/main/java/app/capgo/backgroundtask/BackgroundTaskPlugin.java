@@ -14,6 +14,7 @@ import org.json.JSONObject;
 public class BackgroundTaskPlugin extends Plugin {
 
     private static WeakReference<BackgroundTaskPlugin> activePlugin = new WeakReference<>(null);
+    private final String pluginVersion = "9.0.0";
     private final BackgroundTask implementation = new BackgroundTask();
 
     @Override
@@ -105,6 +106,17 @@ public class BackgroundTaskPlugin extends Plugin {
 
         implementation.finish(getContext(), taskId, call.getString("taskName"), call.getInt("result", BackgroundTask.RESULT_SUCCESS));
         call.resolve();
+    }
+
+    @PluginMethod
+    public void getPluginVersion(final PluginCall call) {
+        try {
+            final JSObject ret = new JSObject();
+            ret.put("version", this.pluginVersion);
+            call.resolve(ret);
+        } catch (final Exception e) {
+            call.reject("Could not get plugin version", e);
+        }
     }
 
     static void dispatchRun(JSObject run) {

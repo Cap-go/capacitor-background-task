@@ -172,6 +172,10 @@ const BackgroundTask: BackgroundTaskPlugin = {
       result,
     });
   },
+
+  getPluginVersion() {
+    return NativeBackgroundTask.getPluginVersion();
+  },
 };
 
 export * from './definitions';

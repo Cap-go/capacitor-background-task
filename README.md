@@ -182,6 +182,7 @@ The `example-app/` folder is linked via `file:..` and is intended for validating
 * [`cancel()`](#cancel)
 * [`statusAsync()`](#statusasync)
 * [`finish(...)`](#finish)
+* [`getPluginVersion()`](#getpluginversion)
 * [Interfaces](#interfaces)
 * [Type Aliases](#type-aliases)
 * [Enums](#enums)
@@ -390,6 +391,21 @@ callbacks are finished automatically.
 | Param        | Type                                                                  |
 | ------------ | --------------------------------------------------------------------- |
 | **`result`** | <code><a href="#backgroundtaskresult">BackgroundTaskResult</a></code> |
+
+--------------------
+
+
+### getPluginVersion()
+
+```typescript
+getPluginVersion() => Promise<{ version: string; }>
+```
+
+Get the native Capacitor plugin version.
+
+**Returns:** <code>Promise&lt;{ version: string; }&gt;</code>
+
+**Since:** 9.0.0
 
 --------------------
 
