@@ -13,9 +13,11 @@ public class BackgroundTaskPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "getPendingTaskRuns", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getStatus", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "triggerTaskWorkerForTesting", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "finish", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "finish", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "getPluginVersion", returnType: CAPPluginReturnPromise)
     ]
 
+    private let pluginVersion: String = "9.0.0"
     private lazy var implementation = BackgroundTask()
 
     override public func load() {
@@ -97,5 +99,9 @@ public class BackgroundTaskPlugin: CAPPlugin, CAPBridgedPlugin {
             result: call.getInt("result") ?? BackgroundTask.resultSuccess
         )
         call.resolve()
+    }
+
+    @objc func getPluginVersion(_ call: CAPPluginCall) {
+        call.resolve(["version": self.pluginVersion])
     }
 }

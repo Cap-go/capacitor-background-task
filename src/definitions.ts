@@ -153,6 +153,7 @@ export interface NativeBackgroundTaskPlugin {
   getStatus(): Promise<GetStatusResult>;
   triggerTaskWorkerForTesting(): Promise<BooleanResult>;
   finish(options: FinishOptions): Promise<void>;
+  getPluginVersion(): Promise<{ version: string }>;
   addListener(
     eventName: 'backgroundTask',
     listenerFunc: (event: BackgroundTaskEvent) => void,
@@ -234,4 +235,17 @@ export interface BackgroundTaskPlugin {
    * callbacks are finished automatically.
    */
   finish(result?: BackgroundTaskResult): Promise<void>;
+
+  /**
+   * Get the native Capacitor plugin version.
+   *
+   * On web, resolves with `{ version: 'web' }`.
+   *
+   * On a native binary built before this method existed (9.1.0), the call rejects with
+   * code `UNIMPLEMENTED`: treat that as a plugin version older than 9.1.0.
+   *
+   * @returns Promise that resolves with the plugin version
+   * @since 9.1.0
+   */
+  getPluginVersion(): Promise<{ version: string }>;
 }

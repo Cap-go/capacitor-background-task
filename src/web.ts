@@ -66,4 +66,8 @@ export class BackgroundTaskWeb extends WebPlugin implements NativeBackgroundTask
   async finish(): Promise<void> {
     return;
   }
+
+  async getPluginVersion(): Promise<{ version: string }> {
+    return { version: 'web' };
+  }
 }
