@@ -17,7 +17,7 @@ public class BackgroundTaskPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "getPluginVersion", returnType: CAPPluginReturnPromise)
     ]
 
-    private let pluginVersion: String = "9.0.0"
+    private let pluginVersion: String = "9.1.0"
     private lazy var implementation = BackgroundTask()
 
     override public func load() {

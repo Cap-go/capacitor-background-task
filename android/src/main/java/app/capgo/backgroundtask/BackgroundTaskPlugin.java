@@ -14,7 +14,7 @@ import org.json.JSONObject;
 public class BackgroundTaskPlugin extends Plugin {
 
     private static WeakReference<BackgroundTaskPlugin> activePlugin = new WeakReference<>(null);
-    private final String pluginVersion = "9.0.0";
+    private final String pluginVersion = "9.1.0";
     private final BackgroundTask implementation = new BackgroundTask();
 
     @Override
